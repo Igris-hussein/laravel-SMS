@@ -1,59 +1,181 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Student Management System (SMS)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A Laravel web application for managing students, courses, grades, and attendance. It includes authentication with **admin** and **student** roles: admins manage records from a dashboard; students view and update their profile.
 
-## About Laravel
+## Features
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Public**: Home page; user registration and login (guests only).
+- **Admin** (authenticated, `admin` role): Dashboard with student creation and listings; full CRUD for students, courses, grades, and attendance; assign students to courses.
+- **Student** (authenticated, `student` role): Profile page with update.
+- **All authenticated users**: Logout.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Tech stack
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- **PHP** 8.2+
+- **Laravel** 12
+- **Database**: MySQL by default (see `.env.example`); SQLite supported for local development.
+- **Sessions, cache, and queue** default to the `database` driver in `.env.example` (migrations include `sessions`, `cache`, and `jobs` tables).
+- **Frontend**: Blade templates with static assets under `public/css` and `public/js`. Node.js, Vite, and Tailwind are included for the standard Laravel frontend toolchain (`npm run dev` / `npm run build`); the main layout currently loads compiled/static CSS from `public/css/style.css`.
 
-## Learning Laravel
+## Prerequisites
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+- PHP 8.2+ with required Laravel extensions (e.g. `pdo`, `mbstring`, `openssl`, `tokenizer`, `xml`, `ctype`, `json`, `fileinfo`)
+- [Composer](https://getcomposer.org/)
+- [Node.js](https://nodejs.org/) and npm (needed for `composer run setup` and `composer dev`)
+- **MySQL** (or another database Laravel supports), **or** SQLite for a file-based database
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Installation
 
-## Laravel Sponsors
+### Quick setup
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+From the project root:
 
-### Premium Partners
+```bash
+composer run setup
+```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+This runs `composer install`, creates `.env` from `.env.example` if missing, generates `APP_KEY`, runs migrations (`--force`), installs npm dependencies, and runs `npm run build`.
 
-## Contributing
+Ensure your database exists and `.env` points to it **before** running setup (see [Database configuration](#database-configuration)).
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### Manual setup
 
-## Code of Conduct
+1. Clone the repository and enter the project directory.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+2. Install PHP dependencies:
 
-## Security Vulnerabilities
+   ```bash
+   composer install
+   ```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+3. Create the environment file:
+
+   - **Linux / macOS**: `cp .env.example .env`
+   - **Windows (PowerShell or CMD)**: `copy .env.example .env`
+
+4. Generate the application key:
+
+   ```bash
+   php artisan key:generate
+   ```
+
+5. Configure your database in `.env` (see below).
+
+6. Run migrations:
+
+   ```bash
+   php artisan migrate
+   ```
+
+7. (Optional) Install and build frontend assets if you use the npm toolchain:
+
+   ```bash
+   npm install
+   npm run build
+   ```
+
+### Database configuration
+
+**MySQL** (matches `.env.example`):
+
+1. Create a database (e.g. `sms`).
+2. Set `DB_CONNECTION=mysql`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, and `DB_PASSWORD` in `.env`.
+
+**SQLite**:
+
+1. Create an empty database file, for example `database/database.sqlite`.
+2. In `.env`, use:
+
+   ```env
+   DB_CONNECTION=sqlite
+   DB_DATABASE=/absolute/path/to/database/database.sqlite
+   ```
+
+   Use the **absolute** path to the SQLite file. Comment out or remove MySQL-specific `DB_*` variables if your Laravel version expects only SQLite variables.
+
+## Demo data (optional)
+
+Seed the database with a demo admin, sample students, courses, a grade, and attendance records:
+
+```bash
+php artisan db:seed
+```
+
+| Account | Email | Password |
+| --- | --- | --- |
+| Admin | `admin@example.com` | `password` |
+| Sample student | `sarah.j@example.com` | `password` |
+| Sample student | `m.chen@example.com` | `password` |
+
+Factory-generated users use the same default password (`password`) unless changed in `database/factories/UserFactory.php`.
+
+## Running the application
+
+**Minimal (recommended for day-to-day UI work):**
+
+```bash
+php artisan serve
+```
+
+Then open [http://127.0.0.1:8000](http://127.0.0.1:8000) (or the URL shown in the terminal).
+
+**Full development stack** (HTTP server, queue worker, log tail, and Vite dev server):
+
+```bash
+composer dev
+```
+
+Use this when you need hot module replacement for Vite-backed assets or background queue processing.
+
+## Testing
+
+```bash
+composer test
+```
+
+or:
+
+```bash
+php artisan test
+```
+
+## Route map (named routes)
+
+| Name | Method | Path | Middleware |
+| --- | --- | --- | --- |
+| `home` | GET | `/` | web |
+| `login` | GET | `/login` | guest |
+| — | POST | `/login` | guest |
+| `register` | GET | `/register` | guest |
+| — | POST | `/register` | guest |
+| `logout` | POST | `/logout` | auth |
+| `dashboard` | GET | `/dashboard` | auth, admin |
+| `students.store` | POST | `/students` | auth, admin |
+| `students.edit` | GET | `/students/{user}/edit` | auth, admin |
+| `students.update` | PUT | `/students/{user}` | auth, admin |
+| `students.destroy` | DELETE | `/students/{user}` | auth, admin |
+| `courses.create` | GET | `/courses/create` | auth, admin |
+| `courses.store` | POST | `/courses` | auth, admin |
+| `courses.edit` | GET | `/courses/{course}/edit` | auth, admin |
+| `courses.update` | PUT | `/courses/{course}` | auth, admin |
+| `courses.destroy` | DELETE | `/courses/{course}` | auth, admin |
+| `courses.assign` | GET | `/courses/{course}/assign` | auth, admin |
+| `courses.assign.store` | POST | `/courses/{course}/assign` | auth, admin |
+| `grades.create` | GET | `/grades/create` | auth, admin |
+| `grades.store` | POST | `/grades` | auth, admin |
+| `grades.edit` | GET | `/grades/{grade}/edit` | auth, admin |
+| `grades.update` | PUT | `/grades/{grade}` | auth, admin |
+| `grades.destroy` | DELETE | `/grades/{grade}` | auth, admin |
+| `attendances.create` | GET | `/attendances/create` | auth, admin |
+| `attendances.store` | POST | `/attendances` | auth, admin |
+| `attendances.edit` | GET | `/attendances/{attendance}/edit` | auth, admin |
+| `attendances.update` | PUT | `/attendances/{attendance}` | auth, admin |
+| `attendances.destroy` | DELETE | `/attendances/{attendance}` | auth, admin |
+| `profile` | GET | `/profile` | auth, student |
+| `profile.update` | PUT | `/profile` | auth, student |
+
+Authenticated users are redirected after login: admins to `dashboard`, students to `profile` (see `bootstrap/app.php`).
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+This project is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
