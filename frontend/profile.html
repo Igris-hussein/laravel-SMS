@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Profile | Student Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-brand"><a href="index.html" style="color: inherit; text-decoration: none;">SMS Platform</a></div>
+        <div class="nav-links">
+            <button id="theme-toggle" class="btn" style="background:transparent; border:none; font-size:1.5rem; padding:0; cursor:pointer;">🌙</button>
+            <span style="color: var(--text-muted); font-weight: 500;">Welcome, Sarah Jenkins</span>
+            <a href="index.html" class="btn btn-outline" style="padding: 0.4rem 1rem;">Logout</a>
+        </div>
+    </nav>
+
+    <main class="container" style="max-width: 1000px;">
+        <div class="dashboard-header" style="margin-bottom: 1rem;">
+            <h2>My Profile</h2>
+        </div>
+        
+        <div style="background: var(--surface); padding: 2rem; border-radius: 1rem; box-shadow: var(--shadow-sm); margin-bottom: 2rem; display: flex; align-items: center; gap: 2rem;">
+            <div style="width: 80px; height: 80px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem; font-weight: bold;">
+                SJ
+            </div>
+            <div>
+                <h3>Sarah Jenkins</h3>
+                <p style="margin:0;">sarah.j@example.com</p>
+                <button class="btn btn-outline" style="padding: 0.3rem 0.8rem; font-size: 0.8rem; margin-top: 0.5rem;">Edit Profile</button>
+            </div>
+        </div>
+
+        <div class="tabs-container">
+            <div class="tabs-nav">
+                <button class="tab-btn active" data-target="tab-my-courses">My Courses</button>
+                <button class="tab-btn" data-target="tab-my-grades">Grades</button>
+                <button class="tab-btn" data-target="tab-my-attendance">Attendance</button>
+            </div>
+        </div>
+
+        <!-- MY COURSES TAB -->
+        <section id="tab-my-courses" class="tab-pane active">
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Code</th>
+                            <th>Course Name</th>
+                            <th>Schedule</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>CS101</td>
+                            <td><div style="font-weight: 500; color: var(--text-main);">Intro to Computer Science</div></td>
+                            <td>Mon/Wed 10:00 AM</td>
+                        </tr>
+                        <tr>
+                            <td>MATH201</td>
+                            <td><div style="font-weight: 500; color: var(--text-main);">Calculus II</div></td>
+                            <td>Tue/Thu 2:00 PM</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- MY GRADES TAB -->
+        <section id="tab-my-grades" class="tab-pane">
+             <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Course</th>
+                            <th>Assignment</th>
+                            <th>Grade</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>CS101</td>
+                            <td>Midterm Exam</td>
+                            <td><span class="badge" style="background:#D1FAE5; color:#065F46;">95 / 100</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- MY ATTENDANCE TAB -->
+        <section id="tab-my-attendance" class="tab-pane">
+             <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Course</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>2026-05-03</td>
+                            <td>CS101</td>
+                            <td><span class="badge" style="background:#D1FAE5; color:#065F46;">Present</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Student Management System. All rights reserved.</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

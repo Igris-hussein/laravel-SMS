@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Student Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-brand"><a href="index.html" style="color: inherit; text-decoration: none;">SMS Platform</a></div>
+        <div class="nav-links">
+            <button id="theme-toggle" class="btn" style="background:transparent; border:none; font-size:1.5rem; padding:0; cursor:pointer;">🌙</button>
+            <span style="color: var(--text-muted); font-weight: 500;">Welcome, Admin</span>
+            <a href="index.html" class="btn btn-outline" style="padding: 0.4rem 1rem;">Logout</a>
+        </div>
+    </nav>
+
+    <main class="container" style="max-width: 1400px;">
+        <div class="dashboard-header">
+            <div>
+                <h2>Admin Dashboard</h2>
+                <p style="margin-bottom: 0;">Manage students, courses, grades, and attendance.</p>
+            </div>
+            <div style="display:flex; gap: 0.5rem;">
+                <button class="btn btn-primary open-modal" data-modal="studentModal">
+                    <span style="margin-right: 0.5rem;">+</span> Add Student
+                </button>
+            </div>
+        </div>
+
+        <div class="tabs-container">
+            <div class="tabs-nav">
+                <button class="tab-btn active" data-target="tab-students">Students</button>
+                <button class="tab-btn" data-target="tab-courses">Courses</button>
+                <button class="tab-btn" data-target="tab-grades">Grades</button>
+                <button class="tab-btn" data-target="tab-attendance">Attendance</button>
+            </div>
+        </div>
+
+        <!-- STUDENTS TAB -->
+        <section id="tab-students" class="tab-pane active">
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#STU-001</td>
+                            <td><div style="font-weight: 500; color: var(--text-main);">Sarah Jenkins</div></td>
+                            <td>sarah.j@example.com</td>
+                            <td><span class="badge badge-active">Active</span></td>
+                            <td>
+                                <div class="action-btns">
+                                    <button class="btn btn-outline" style="padding: 0.3rem 0.8rem; font-size: 0.8rem;">Edit</button>
+                                    <button class="btn btn-danger btn-delete" style="padding: 0.3rem 0.8rem; font-size: 0.8rem;">Delete</button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#STU-002</td>
+                            <td><div style="font-weight: 500; color: var(--text-main);">Michael Chen</div></td>
+                            <td>m.chen@example.com</td>
+                            <td><span class="badge badge-active">Active</span></td>
+                            <td>
+                                <div class="action-btns">
+                                    <button class="btn btn-outline" style="padding: 0.3rem 0.8rem; font-size: 0.8rem;">Edit</button>
+                                    <button class="btn btn-danger btn-delete" style="padding: 0.3rem 0.8rem; font-size: 0.8rem;">Delete</button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- COURSES TAB -->
+        <section id="tab-courses" class="tab-pane">
+            <div style="display:flex; justify-content: flex-end; margin-bottom: 1rem;">
+                 <button class="btn btn-outline btn-sm">+ Add Course</button>
+            </div>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Code</th>
+                            <th>Course Name</th>
+                            <th>Enrolled</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>CS101</td>
+                            <td><div style="font-weight: 500; color: var(--text-main);">Intro to Computer Science</div></td>
+                            <td>45 Students</td>
+                            <td>
+                                <div class="action-btns">
+                                    <button class="btn btn-outline" style="padding: 0.3rem 0.8rem; font-size: 0.8rem;">Assign Students</button>
+                                    <button class="btn btn-danger btn-delete" style="padding: 0.3rem 0.8rem; font-size: 0.8rem;">Remove</button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- GRADES TAB -->
+        <section id="tab-grades" class="tab-pane">
+             <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>Course</th>
+                            <th>Grade</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Sarah Jenkins</td>
+                            <td>CS101</td>
+                            <td><span class="badge" style="background:#D1FAE5; color:#065F46;">A</span></td>
+                            <td>
+                                <button class="btn btn-outline" style="padding: 0.3rem 0.8rem; font-size: 0.8rem;">Update Grade</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ATTENDANCE TAB -->
+        <section id="tab-attendance" class="tab-pane">
+             <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Student</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>2026-05-03</td>
+                            <td>Michael Chen</td>
+                            <td><span class="badge" style="background:#FEE2E2; color:#B91C1C;">Absent</span></td>
+                            <td>
+                                <button class="btn btn-outline" style="padding: 0.3rem 0.8rem; font-size: 0.8rem;">Edit Status</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Add Student Modal -->
+    <div class="modal-overlay" id="studentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Student</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <form action="#" class="validate-form">
+                <div style="display: flex; gap: 1rem;">
+                    <div class="form-group" style="flex: 1;">
+                        <label class="form-label">First Name</label>
+                        <input type="text" class="form-control" required>
+                        <span class="error-msg">Required field</span>
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label class="form-label">Last Name</label>
+                        <input type="text" class="form-control" required>
+                        <span class="error-msg">Required field</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" class="form-control" required>
+                    <span class="error-msg">Valid email required</span>
+                </div>
+                <div style="display: flex; justify-content: flex-end; gap: 1rem; margin-top: 2rem;">
+                    <button type="button" class="btn btn-outline btn-cancel">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Student</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | Student Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-brand"><a href="index.html" style="color: inherit; text-decoration: none;">SMS Platform</a></div>
+        <div class="nav-links">
+            <button id="theme-toggle" class="btn" style="background:transparent; border:none; font-size:1.5rem; padding:0; cursor:pointer;">🌙</button>
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="login.html" class="btn btn-outline">Login</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section class="auth-container" style="max-width: 550px;">
+            <h2 style="text-align: center; margin-bottom: 2rem;">Create an Account</h2>
+            
+            <form id="registerForm" action="#" class="validate-form">
+                <div style="display: flex; gap: 1rem;">
+                    <div class="form-group" style="flex: 1;">
+                        <label for="first_name" class="form-label">First Name</label>
+                        <input type="text" id="first_name" name="first_name" class="form-control" placeholder="John" required>
+                        <span class="error-msg">First name is required.</span>
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label for="last_name" class="form-label">Last Name</label>
+                        <input type="text" id="last_name" name="last_name" class="form-control" placeholder="Doe" required>
+                        <span class="error-msg">Last name is required.</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email" class="form-label">Email Address</label>
+                    <input type="email" id="email" name="email" class="form-control" placeholder="john.doe@example.com" required>
+                    <span class="error-msg">Please enter a valid email address.</span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password" class="form-label">Password</label>
+                    <input type="password" id="password" name="password" class="form-control" placeholder="••••••••" required>
+                    <span class="error-msg">Password is required.</span>
+                    <span class="form-text">Must be at least 8 characters long.</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="password_confirmation" class="form-label">Confirm Password</label>
+                    <input type="password" id="password_confirmation" name="password_confirmation" class="form-control" placeholder="••••••••" required>
+                    <span class="error-msg">Please confirm your password.</span>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem; padding: 0.75rem;">Register Account</button>
+                
+                <p style="text-align: center; margin-top: 1.5rem; font-size: 0.9rem;">
+                    Already have an account? <a href="login.html">Sign In</a>
+                </p>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Student Management System. All rights reserved.</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
