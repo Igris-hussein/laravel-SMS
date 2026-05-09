@@ -1,0 +1,23 @@
+• Propose its own idea (check the “Project Proposal Template” document).
+• Design the interface, and implement a functional backend.
+• Build a frontend with HTML/CSS/JavaScript.
+• Implement a backend using Laravel (MVC structure).
+• Use a MySQL database.
+• Include authentication.
+• Have at least one user role (in addition to the guest).
+• Follow clean design, good structure, and validated input.
+
+Required Features
+• At least four functional pages (including the login and register pages).
+• A homepage: With a navigation bar and basic info about the application.
+• Form(s) with validation: Frontend (JavaScript) and Backend (Laravel) validation.
+• Laravel Authentication (login/register).
+• Database Integration: CRUD operations, migrations, Eloquent models.
+• Frontend Interactions: Use JavaScript for dynamic behaviors (i.e., modals, etc.).
+
+Important — Allowed Technologies
+This project must be built using ONLY the following technologies:
+• Frontend: HTML, CSS, and JavaScript — no frontend frameworks or libraries are allowed (React, Vue, Angular, Bootstrap,
+Tailwind, jQuery, etc. are NOT permitted).
+• Backend: Laravel (PHP)
+Database (MySQL).

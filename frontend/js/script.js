@@ -1,13 +1,12 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // 1. Form Validation Logic
     const forms = document.querySelectorAll('.validate-form');
-    
-    forms.forEach(form => {
+
+    forms.forEach((form) => {
         form.addEventListener('submit', (e) => {
             let isValid = true;
             const inputs = form.querySelectorAll('.form-control[required]');
-            
-            inputs.forEach(input => {
+
+            inputs.forEach((input) => {
                 const errorMsg = input.nextElementSibling;
                 if (!input.value.trim()) {
                     isValid = false;
@@ -23,25 +22,28 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             });
 
-            if (!isValid) {
-                e.preventDefault(); // Stop submission if invalid
-            } else {
-                e.preventDefault(); // Stop default form submit
-                
-                // Simulate routing based on email role for the prototype presentation
-                const emailInput = form.querySelector('input[type="email"]');
-                if (emailInput && emailInput.value.toLowerCase().includes('admin')) {
-                    window.location.href = 'dashboard.html';
-                } else {
-                    window.location.href = 'profile.html';
+            const password = form.querySelector('input[name="password"]');
+            const confirm = form.querySelector('input[name="password_confirmation"]');
+            if (password && confirm && confirm.hasAttribute('required')) {
+                if (password.value !== confirm.value) {
+                    isValid = false;
+                    confirm.style.borderColor = 'var(--danger)';
+                    const confirmErr = confirm.nextElementSibling;
+                    if (confirmErr && confirmErr.classList.contains('error-msg')) {
+                        confirmErr.textContent = 'Passwords must match.';
+                        confirmErr.style.display = 'block';
+                    }
                 }
+            }
+
+            if (!isValid) {
+                e.preventDefault();
             }
         });
     });
 
-    // Clear validation styling on input
     const allInputs = document.querySelectorAll('.form-control');
-    allInputs.forEach(input => {
+    allInputs.forEach((input) => {
         input.addEventListener('input', () => {
             input.style.borderColor = 'var(--border)';
             const errorMsg = input.nextElementSibling;
@@ -51,7 +53,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // 2. Modal Logic (for Dashboard)
     const modalOverlay = document.getElementById('studentModal');
     const openModalBtns = document.querySelectorAll('.open-modal');
     const closeModalBtn = document.querySelector('.close-btn');
@@ -66,12 +67,11 @@ document.addEventListener('DOMContentLoaded', () => {
             modalOverlay.classList.remove('active');
         };
 
-        openModalBtns.forEach(btn => btn.addEventListener('click', openModal));
-        
+        openModalBtns.forEach((btn) => btn.addEventListener('click', openModal));
+
         if (closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
         if (cancelBtn) cancelBtn.addEventListener('click', closeModal);
-        
-        // Close on outside click
+
         modalOverlay.addEventListener('click', (e) => {
             if (e.target === modalOverlay) {
                 closeModal();
@@ -79,38 +79,55 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 3. Delete Confirmation Logic
+    const profileModal = document.getElementById('profileEditModal');
+    if (profileModal) {
+        const openProfileBtns = document.querySelectorAll('.open-profile-modal');
+        const closeProfileBtn = profileModal.querySelector('.close-btn-profile');
+        const cancelProfileBtn = profileModal.querySelector('.btn-cancel-profile');
+
+        const openPm = () => profileModal.classList.add('active');
+        const closePm = () => profileModal.classList.remove('active');
+
+        openProfileBtns.forEach((btn) => btn.addEventListener('click', openPm));
+        if (closeProfileBtn) closeProfileBtn.addEventListener('click', closePm);
+        if (cancelProfileBtn) cancelProfileBtn.addEventListener('click', closePm);
+
+        profileModal.addEventListener('click', (e) => {
+            if (e.target === profileModal) {
+                closePm();
+            }
+        });
+    }
+
     const deleteBtns = document.querySelectorAll('.btn-delete');
-    deleteBtns.forEach(btn => {
+    deleteBtns.forEach((btn) => {
         btn.addEventListener('click', (e) => {
-            const confirmed = confirm("Are you sure you want to delete this record?");
+            const confirmed = confirm('Are you sure you want to delete this record?');
             if (!confirmed) {
                 e.preventDefault();
             }
         });
     });
 
-    // 4. Tabs Logic
     const tabBtns = document.querySelectorAll('.tab-btn');
     const tabPanes = document.querySelectorAll('.tab-pane');
 
-    tabBtns.forEach(btn => {
+    tabBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
-            // Remove active class from all
-            tabBtns.forEach(b => b.classList.remove('active'));
-            tabPanes.forEach(p => p.classList.remove('active'));
+            tabBtns.forEach((b) => b.classList.remove('active'));
+            tabPanes.forEach((p) => p.classList.remove('active'));
 
-            // Add active class to clicked
             btn.classList.add('active');
             const targetId = btn.getAttribute('data-target');
-            document.getElementById(targetId).classList.add('active');
+            const pane = document.getElementById(targetId);
+            if (pane) {
+                pane.classList.add('active');
+            }
         });
     });
 
-    // 5. Dark Mode Toggle
     const themeToggleBtn = document.getElementById('theme-toggle');
     if (themeToggleBtn) {
-        // Check for saved theme
         const currentTheme = localStorage.getItem('theme');
         if (currentTheme === 'dark') {
             document.body.classList.add('dark-mode');
